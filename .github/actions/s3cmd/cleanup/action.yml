@@ -1,0 +1,11 @@
+name: cleanup s3cmd config
+description: Remove the s3cmd config when the job ends
+runs:
+  using: docker
+  image: Dockerfile
+  entrypoint: python3
+  args:
+    - /noop.py
+  post-entrypoint: python3
+  post-args:
+    - /cleanup.py

@@ -20,6 +20,20 @@ inputs:
     required: false
     description: "build preset like relwithdebinfo"
 runs:
-  using: node24
-  main: index.js
-  post: cleanup.js
+  using: composite
+  steps:
+    - name: configure s3cmd
+      shell: bash
+      env:
+        S3_KEY_ID: ${{ inputs.s3_key_id }}
+        S3_KEY_SECRET: ${{ inputs.s3_key_secret }}
+        S3_BUCKET: ${{ inputs.s3_bucket }}
+        S3_ENDPOINT: ${{ inputs.s3_endpoint }}
+        FOLDER_PREFIX: ${{ inputs.folder_prefix }}
+        BUILD_PRESET: ${{ inputs.build_preset }}
+      run: python3 "$GITHUB_ACTION_PATH/configure.py"
+
+    # Composite actions cannot register a post step. The nested action deletes
+    # the recorded config files when the job ends.
+    - name: register s3cmd config cleanup
+      uses: ./.github/actions/s3cmd/cleanup
