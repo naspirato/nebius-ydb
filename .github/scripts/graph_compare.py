@@ -22,10 +22,6 @@ def log(msg: str):
 def main(ya_make_command: str, graph_path: str, context_path: str, workdir: str, base_commit: str, head_commit: str) -> None:
     ya = ya_make_command.split(' ')[0]
 
-    if not workdir or not os.path.isdir(workdir):
-        print(f'--workdir must be an existing directory, got: {workdir!r}')
-        exit(1)
-
     log(f'Workdir: {workdir}')
     log('Checkout base commit...')
     exec(f'git checkout {base_commit}')
