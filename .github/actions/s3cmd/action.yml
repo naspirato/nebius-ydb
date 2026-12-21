@@ -25,8 +25,15 @@ runs:
     - name: configure s3cmd
       shell: bash
       run: |
-        tmp_dir="${TMP_DIR:-$(pwd)/tmp}"
-        mkdir -p "$tmp_dir"
+        # Use the job TMP_DIR only while that directory still exists.
+        # After build_and_test_ya cleanup the path is gone; do not treat the
+        # deleted directory as the live job temp dir.
+        if [ -n "${TMP_DIR:-}" ] && [ -d "$TMP_DIR" ]; then
+          tmp_dir="$TMP_DIR"
+        else
+          tmp_dir="$(pwd)/tmp"
+          mkdir -p "$tmp_dir"
+        fi
         export S3CMD_CONFIG=$(mktemp "$tmp_dir/s3cmd_XXXXXX")
         echo "S3CMD_CONFIG=$S3CMD_CONFIG" >> $GITHUB_ENV
         cat <<EOF > $S3CMD_CONFIG

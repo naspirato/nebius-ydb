@@ -100,3 +100,14 @@ jobs:
             echo "Report with comparison placed to [per run]($S3_URL_PREFIX/config_diff.html) storage.">> $GITHUB_STEP_SUMMARY
         fi
 
+    - name: cleanup s3cmd config
+      if: always()
+      shell: bash
+      run: |
+        set +e
+        set -x
+        if [ -n "${S3CMD_CONFIG:-}" ]; then
+          rm -f "$S3CMD_CONFIG"
+        fi
+        rm -rf "$(pwd)/tmp"
+

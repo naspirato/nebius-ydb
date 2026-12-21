@@ -1020,3 +1020,5 @@ runs:
         if [ -n "${TMP_DIR:-}" ]; then
           rm -rf "$TMP_DIR"
         fi
+        # Later steps in the same job must not reuse a deleted TMP_DIR.
+        echo "TMP_DIR=" >> "$GITHUB_ENV"
