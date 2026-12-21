@@ -84,14 +84,3 @@ jobs:
           s3cmd sync --follow-symlinks --acl-public --no-progress --stats --check-md5 "ydb/tests/library/compatibility/configs/dump/config-meta.json" "s3://ydb-builds/${{ matrix.branch }}/${{ matrix.build_preset }}/config-meta.json" -d
           echo 'Config dump uploaded to [storage](${{ vars.AWS_ENDPOINT }}/ydb-builds/${{ matrix.branch }}/${{ matrix.build_preset }}/config-meta.json).' >> $GITHUB_STEP_SUMMARY
         fi
-
-    - name: cleanup s3cmd config
-      if: always()
-      shell: bash
-      run: |
-        set +e
-        set -x
-        if [ -n "${S3CMD_CONFIG:-}" ]; then
-          rm -f "$S3CMD_CONFIG"
-        fi
-        rm -rf "$(pwd)/tmp"

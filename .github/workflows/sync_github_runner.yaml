@@ -29,13 +29,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BUCKET_PATH: ${{ vars.RUNNER_MIRROR_S3_BUCKET_PATH }}
-      - name: cleanup s3cmd config
-        if: always()
-        shell: bash
-        run: |
-          set +e
-          set -x
-          if [ -n "${S3CMD_CONFIG:-}" ]; then
-            rm -f "$S3CMD_CONFIG"
-          fi
-          rm -rf "$(pwd)/tmp"
