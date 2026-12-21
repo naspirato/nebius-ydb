@@ -1,8 +1,7 @@
 #! /usr/bin/python3 -u
 
-# Compares build graphs for two given refs in the current directory git repo
-# Creates ya.make in the current directory listing affected ydb targets
-# Parameters: base_commit_sha head_commit_sha
+# Compares ya make build graphs for two git refs.
+# Requires --workdir for intermediate dumps.
 
 import os
 import argparse
